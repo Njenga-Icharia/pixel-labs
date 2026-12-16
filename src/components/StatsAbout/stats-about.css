@@ -1,0 +1,109 @@
+/* ==========================================================
+   STATS SECTION — HOVER ANIMATIONS (Themeable via CSS Vars)
+   ========================================================== */
+
+.sx-banner {
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 500ms ease,
+    box-shadow 500ms ease;
+}
+.sx-banner:hover {
+  transform: translateY(-6px);
+  border-color: var(--sx-accent-border, rgba(168, 85, 247, 0.55));
+  box-shadow: 0 20px 45px rgba(88, 28, 135, 0.12);
+}
+
+.sx-accent {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sx-banner:hover .sx-accent { transform: scaleY(1); }
+
+.sx-sheen {
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.08), transparent);
+  transform: translateX(0) skewX(-20deg);
+  opacity: 0;
+}
+.sx-banner:hover .sx-sheen {
+  opacity: 1;
+  transform: translateX(450%) skewX(-20deg);
+  transition: transform 1100ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease;
+}
+
+.sx-char {
+  display: inline-block;
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.sx-banner:hover .sx-metric .sx-char { transform: translateY(-6px); }
+
+.sx-heading .sx-word,
+.sx-desc .sx-word {
+  display: inline-block;
+  margin-right: 0.25em;
+}
+.sx-heading .sx-word {
+  transition: transform 550ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+.sx-banner:hover .sx-heading .sx-word { transform: translateY(-3px); }
+
+.sx-desc .sx-word {
+  opacity: 0.78;
+  transition: opacity 450ms ease;
+  transition-delay: calc(var(--i, 0) * 28ms + 300ms);
+}
+.sx-banner:hover .sx-desc .sx-word { opacity: 1; }
+
+.sx-card {
+  transition:
+    transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 400ms ease,
+    background-color 400ms ease;
+}
+.sx-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sx-accent-border, rgba(168, 85, 247, 0.55));
+  background-color: var(--sx-card-hover-bg, #F3E8FF);
+}
+
+.sx-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sx-card:hover .sx-line { transform: scaleX(1); }
+
+.sx-num {
+  display: inline-block;
+  transition: letter-spacing 400ms ease, color 400ms ease;
+}
+.sx-card:hover .sx-num {
+  letter-spacing: 0.18em;
+  color: var(--sx-num-hover, #9333ea);
+}
+
+.sx-title {
+  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms;
+}
+.sx-card:hover .sx-title { transform: translateX(6px); }
+
+.sx-text {
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms,
+    opacity 450ms ease 120ms;
+}
+.sx-card:hover .sx-text {
+  transform: translateX(6px);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-banner, .sx-accent, .sx-sheen, .sx-char, .sx-word,
+  .sx-card, .sx-line, .sx-num, .sx-title, .sx-text {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
