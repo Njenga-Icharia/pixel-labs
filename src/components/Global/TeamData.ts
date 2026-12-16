@@ -3,8 +3,9 @@
 //   "full" = all members
 //   "duo"  = only members with showInDuo: true
 // ============================================================
-export type TeamMode = "full" | "duo";
-export const TEAM_MODE: TeamMode = "full";
+export const TEAM_MODE: "full" | "duo" = "full";
+
+// export const TEAM_MODE: TeamMode = "full";
 
 export interface TeamMember {
   name: string;
