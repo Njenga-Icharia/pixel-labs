@@ -11,11 +11,15 @@ export interface HeuristicIssueRow {
   fix: string;
 }
 
+// CHANGED: optional beforeSrc / afterSrc let you show real screenshots.
+// Without them the card shows the written before/after description.
 export interface BeforeAfterItem {
   problemId: string;
   changeSummary: string;
   beforeNote: string;
   afterNote: string;
+  beforeSrc?: string;
+  afterSrc?: string;
 }
 
 export interface DesignChangelogProps {
@@ -75,7 +79,7 @@ export default function DesignChangelog({
           <p className="mt-3 text-base leading-relaxed">{subtitle}</p>
         </motion.div>
 
-        {/* Heuristic Evaluation Findings Table */}
+        {/* Findings table */}
         <div className={`overflow-x-auto rounded-2xl border ${borderColor} ${cardBg} shadow-sm`}>
           <table className="w-full text-left text-sm">
             <thead className={`border-b ${borderColor} text-xs uppercase tracking-wider ${accentText}`}>
@@ -103,7 +107,7 @@ export default function DesignChangelog({
           </table>
         </div>
 
-        {/* Before & After Screenshot Slots */}
+        {/* Before & after */}
         <div>
           <h3 className={`mb-6 text-2xl font-bold ${headingColor}`}>{changelogHeading}</h3>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -121,12 +125,27 @@ export default function DesignChangelog({
                 </span>
                 <h4 className={`mt-2 text-lg font-bold ${headingColor}`}>{c.changeSummary}</h4>
 
+                {/* CHANGED: "Screenshot Slot" labels replaced by Before / After, plus optional images */}
                 <div className="mt-4 space-y-3 text-xs">
-                  <div className="rounded-xl border border-dashed border-rose-300 bg-rose-50/60 p-3 text-rose-900">
-                    <strong>Before Screenshot Slot:</strong> {c.beforeNote}
+                  <div className="rounded-xl border border-rose-300 bg-rose-50/60 p-3 text-rose-900">
+                    <strong>Before:</strong> {c.beforeNote}
+                    {c.beforeSrc && (
+                      <img
+                        src={c.beforeSrc}
+                        alt={`Before: ${c.changeSummary}`}
+                        className="mt-3 w-full rounded-lg border border-rose-200"
+                      />
+                    )}
                   </div>
-                  <div className="rounded-xl border border-dashed border-emerald-300 bg-emerald-50/60 p-3 text-emerald-900">
-                    <strong>After Screenshot Slot:</strong> {c.afterNote}
+                  <div className="rounded-xl border border-emerald-300 bg-emerald-50/60 p-3 text-emerald-900">
+                    <strong>After:</strong> {c.afterNote}
+                    {c.afterSrc && (
+                      <img
+                        src={c.afterSrc}
+                        alt={`After: ${c.changeSummary}`}
+                        className="mt-3 w-full rounded-lg border border-emerald-200"
+                      />
+                    )}
                   </div>
                 </div>
               </div>

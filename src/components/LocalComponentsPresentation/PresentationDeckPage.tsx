@@ -22,6 +22,7 @@ export default function PresentationDeckPage() {
           summary:
             "Small business owners and chama treasurers manage frequent payments at a desk, yet existing phone-first mobile money services hide fees late and make bookkeeping slow.",
           takeaway: "8 core barriers and 16 requirements grounded our desktop-first responsive approach.",
+          imageUrl: "/slides/problem.png",
         },
         {
           slideNumber: "Slide 02",
@@ -29,6 +30,7 @@ export default function PresentationDeckPage() {
           summary:
             "We contrasted an all-in-one Dashboard (A), a Guided Step-by-Step Wizard (B), and a Command Bar (C) across Nielsen's heuristics and WCAG POUR criteria.",
           takeaway: "Alternative B scored 50/55 for error prevention and clarity, enhanced with A's balance card.",
+          imageUrl: "/slides/alternatives.png",
         },
         {
           slideNumber: "Slide 03",
@@ -36,6 +38,7 @@ export default function PresentationDeckPage() {
           summary:
             "Separates Recipient verification, live Amount/Fee preview, full Review, PIN confirmation, and Receipt generation into calm, reversible steps.",
           takeaway: "Eliminates wrong-recipient transfers and surprise fees before PIN entry.",
+          imageUrl: "/slides/guided.png",
         },
         {
           slideNumber: "Slide 04",
@@ -43,6 +46,7 @@ export default function PresentationDeckPage() {
           summary:
             "Plain-language inline alerts guide users safely through wrong PINs, unverified numbers, low balances, and lost connections without duplicate sends.",
           takeaway: "Every failure path offers an immediate recovery action or human support link.",
+          imageUrl: "/slides/recovery.png",
         },
         {
           slideNumber: "Slide 05",
@@ -50,6 +54,7 @@ export default function PresentationDeckPage() {
           summary:
             "Tested with 5 target participants using think-aloud tasks, heuristic reviews, SUS scoring, keyboard-only runs, and 200% text enlargement.",
           takeaway: "Meets WCAG 2.2 AA contrast and keeps complex financial records searchable and exportable.",
+          imageUrl: "/slides/availability.png",
         },
       ]}
     />

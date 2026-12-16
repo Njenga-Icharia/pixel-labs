@@ -11,13 +11,13 @@ export interface ParticipantResultRow {
   susScore: string;
 }
 
+// CHANGED: the pilot had four participants (U1–U4), so the p5 field is removed.
 export interface TaskResultRow {
   task: string;
   p1: string;
   p2: string;
   p3: string;
   p4: string;
-  p5: string;
   avgTime: string;
   errors: string;
 }
@@ -94,13 +94,13 @@ export default function EvaluationResults({
           <p className="mt-4 text-lg leading-relaxed">{subtitle}</p>
         </motion.div>
 
-        {/* Pending Testing Notice Banner */}
+        {/* Pilot status notice */}
         <div className={`relative overflow-hidden rounded-2xl border ${borderColor} ${cardBg} p-6`}>
           <div className={`absolute inset-y-0 left-0 w-1.5 ${accentBarBg}`} />
           <p className="text-sm font-medium text-slate-200">{bannerNotice}</p>
         </div>
 
-        {/* Summary Metric Placeholders */}
+        {/* Summary metrics */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {summaryMetrics.map((m) => (
             <div
@@ -114,13 +114,14 @@ export default function EvaluationResults({
               <span className="block text-xs font-bold uppercase tracking-wider text-slate-400">
                 {m.label}
               </span>
-              <p className={`mt-2 text-3xl font-black ${accentText}`}>{m.value}</p>
+              {/* CHANGED: text-2xl so longer real values such as "T4 4/4 · T3 1/4" fit the card */}
+              <p className={`mt-2 text-2xl font-black ${accentText}`}>{m.value}</p>
               <p className="mt-1 text-xs text-slate-400">Target: {m.target}</p>
             </div>
           ))}
         </div>
 
-        {/* Interactive Switcher between Task Matrix and Participant SUS Sheet */}
+        {/* Switcher between Task Matrix and Participant SUS sheet */}
         <div>
           <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className={`text-2xl font-bold sm:text-3xl ${headingColor}`}>
@@ -147,7 +148,8 @@ export default function EvaluationResults({
                   activeTab === "PARTICIPANTS" ? pillActiveClass : pillInactiveClass
                 }`}
               >
-                Participants & SUS (P1–P5)
+                {/* CHANGED: P1–P5 → U1–U4 */}
+                Participants & SUS (U1–U4)
               </button>
             </div>
           </div>
@@ -158,11 +160,11 @@ export default function EvaluationResults({
                 <thead className={`border-b ${borderColor} text-xs uppercase tracking-wider ${accentText}`}>
                   <tr>
                     <th className="px-5 py-4">Task</th>
-                    <th className="px-4 py-4 text-center">P1</th>
-                    <th className="px-4 py-4 text-center">P2</th>
-                    <th className="px-4 py-4 text-center">P3</th>
-                    <th className="px-4 py-4 text-center">P4</th>
-                    <th className="px-4 py-4 text-center">P5</th>
+                    {/* CHANGED: headers are U1–U4 and the P5 column is removed */}
+                    <th className="px-4 py-4 text-center">U1</th>
+                    <th className="px-4 py-4 text-center">U2</th>
+                    <th className="px-4 py-4 text-center">U3</th>
+                    <th className="px-4 py-4 text-center">U4</th>
                     <th className="px-5 py-4">Avg. Time</th>
                     <th className="px-5 py-4">Errors</th>
                   </tr>
@@ -175,7 +177,6 @@ export default function EvaluationResults({
                       <td className="px-4 py-3.5 text-center">{t.p2}</td>
                       <td className="px-4 py-3.5 text-center">{t.p3}</td>
                       <td className="px-4 py-3.5 text-center">{t.p4}</td>
-                      <td className="px-4 py-3.5 text-center">{t.p5}</td>
                       <td className="px-5 py-3.5">{t.avgTime}</td>
                       <td className="px-5 py-3.5">{t.errors}</td>
                     </tr>

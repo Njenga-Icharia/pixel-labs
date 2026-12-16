@@ -17,9 +17,9 @@ export default function PrototypeLauncherPage() {
       title="Launch Lotus Cashflows"
       description="Experience the full 10-screen responsive mobile-money web application—complete with live fee calculation, recipient verification, error recovery simulations, and 200% accessibility scaling."
       liveAppLabel="Open Lotus Cashflows App →"
-      liveAppHref="/lotus-cashflows"
+      liveAppHref="https://lotus-cash.vercel.app/"
       repoLabel="View GitHub Repository"
-      repoHref="https://github.com"
+      repoHref="https://github.com/Njenga-Icharia/lotus-cash"
       inspectTip="Open browser Inspect mode (Ctrl + Shift + I) and toggle the device toolbar to see Lotus Cashflows adapt seamlessly from desktop workspace to tablet and mobile screens."
       features={[
         { label: "10 Screens (S1–S10)", detail: "Login, Home, 4-Step Send, Receipt, History & Support" },

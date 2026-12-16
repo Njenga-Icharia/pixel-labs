@@ -16,7 +16,7 @@ export default function NavbarContent() {
       badgeBgColor="bg-purple-500/20"
       badgeTextColor="text-[#e879f9]"
       ctaText="Lotus Cashflows"
-      ctaHref="/deliverables/part-6"
+      ctaHref="https://lotus-cash.vercel.app/"
       ctaBgColor="bg-[#9333ea] hover:bg-[#a855f7]"
       ctaGlow="shadow-[0_0_25px_-5px_rgba(217,70,239,0.75)]"
       links={[

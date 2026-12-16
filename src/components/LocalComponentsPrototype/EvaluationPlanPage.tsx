@@ -15,22 +15,22 @@ export default function EvaluationPlanPage() {
       rowHoverClass="hover:bg-purple-100/60"
       eyebrow="Part 04 — Usability Evaluation Plan"
       title="Testing Protocol & Success Benchmarks"
-      subtitle="A 25–30 minute mixed-method evaluation across 5 target participants (shop owner, chama treasurer, freelancer, older user, and accessibility/keyboard check) compliant with the Kenya Data Protection Act, 2019."
+      subtitle="Planned protocol: a 25–30 minute mixed-method evaluation with five target participants (shop owner, chama treasurer, freelancer, older user and a user with low vision), compliant with the Kenya Data Protection Act, 2019. Round 1 was run as a four-person team pilot; see Part 05 for the results."
       methods={[
         {
           method: "Think-Aloud Usability Test",
-          participants: "5 Target Users (P1–P5)",
+          participants: "Planned: 5 target users · Round 1: 4 team members",
           measures: "Records unassisted task completion, time-on-task, navigation errors, and qualitative observations.",
         },
         {
           method: "Heuristic & WCAG Audit",
-          participants: "3 Team Evaluators",
-          measures: "Independent review against Nielsen's 10 heuristics and WCAG 2.2 AA criteria rated 0–4 on severity.",
+          participants: "Planned: 3 team evaluators · Round 1: team review of pilot findings",
+          measures: "Review against Nielsen's 10 heuristics and WCAG 2.2 AA criteria, with problems rated 0–4 on severity.",
         },
         {
           method: "SUS Questionnaire",
-          participants: "All 5 Test Participants",
-          measures: "10-item System Usability Scale scored 0–100 immediately post-session (benchmark target ≥ 68).",
+          participants: "Round 1: all 4 pilot participants",
+          measures: "10-item System Usability Scale scored 0–100 after the session (benchmark target ≥ 68).",
         },
       ]}
       tasksHeading="Benchmark User Tasks (T1–T7)"

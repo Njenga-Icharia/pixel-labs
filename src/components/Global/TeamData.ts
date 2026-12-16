@@ -3,9 +3,8 @@
 //   "full" = all members
 //   "duo"  = only members with showInDuo: true
 // ============================================================
-export const TEAM_MODE: "full" | "duo" = "full";
-
-// export const TEAM_MODE: TeamMode = "full";
+export type TeamMode = "full" | "duo";
+export const TEAM_MODE: TeamMode = "full";
 
 export interface TeamMember {
   name: string;
@@ -58,7 +57,7 @@ const ALL_MEMBERS: TeamMemberSource[] = [
   {
     name: "Johnwilly Gathu", // TODO: real name
     initials: "JWG",
-    email: "jw@gmail.com",
+    email: "jdawg@gmail.com",
     showInDuo: false,
     roleFull: "Interaction & UI Designer",
     focusFull:
@@ -67,16 +66,16 @@ const ALL_MEMBERS: TeamMemberSource[] = [
   {
     name: "Brian Jefa", // TODO: real name
     initials: "BGJ",
-    email: "bjefa@gmail.com",
+    email: "bjeff@gmail.com",
     showInDuo: false,
     roleFull: "Usability & Accessibility Evaluator",
     focusFull:
       "Plans and runs the evaluation, including heuristic and accessibility checks.",
   },
   {
-    name: "Magoma Illornah", // TODO: real name
+    name: "Magoma Ilornah", // TODO: real name
     initials: "IMMM",
-    email: "munisi@gmail.com",
+    email: "immm@gmail.com",
     showInDuo: false,
     roleFull: "Project Manager & Documentation Lead",
     focusFull:

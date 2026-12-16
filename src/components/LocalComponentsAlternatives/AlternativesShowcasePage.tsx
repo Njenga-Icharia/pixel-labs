@@ -39,6 +39,7 @@ export default function AlternativesShowcasePage() {
           ],
           accessibility: "Requires strict heading hierarchy and keyboard tab order across competing widgets.",
           imagePlaceholderLabel: "Sketch Slot: Alternative A (Dashboard & Drawer)",
+          imageUrl: "/WFa.jpg",
         },
         {
           id: "alt-b",
@@ -64,6 +65,7 @@ export default function AlternativesShowcasePage() {
           ],
           accessibility: "One task per screen minimizes cognitive load and works cleanly with screen readers and mobile zoom.",
           imagePlaceholderLabel: "Sketch Slot: Alternative B (5-Step Guided Flow)",
+          imageUrl: "/WFb.jpg",
         },
         {
           id: "alt-c",
@@ -88,6 +90,7 @@ export default function AlternativesShowcasePage() {
           ],
           accessibility: "Great for keyboard navigation, but free-text syntax creates barriers for low-literacy users.",
           imagePlaceholderLabel: "Sketch Slot: Alternative C (Command Bar & Feed)",
+          imageUrl: "/WFc.jpg",
         },
       ]}
     />

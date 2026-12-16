@@ -17,31 +17,31 @@ export default function EvaluationResultsPage() {
       rowHoverClass="hover:bg-purple-500/10"
       eyebrow="Part 05 — Evaluation Results"
       title="Usability Testing & SUS Findings"
-      subtitle="Structured results dashboard for Lotus Cashflows testing sessions across five target participants. Update the placeholder entries below once user sessions are recorded."
-      bannerNotice="Results Template Active: Replace the [Pending] cells in EvaluationResultsPage.tsx with your recorded participant times, completion flags (Y/N), and SUS scores after testing."
+      subtitle="Round 1 was a pilot: four Pixel Labs members used the deployed prototype on their own devices. Y = completed unassisted, H = completed after help, N = did not complete."
+      bannerNotice="Pilot status: participants were the project team (n = 4), not the five target users in our plan. Results are self-reported. Task times were not recorded and T6 was not attempted, so those targets are not assessed. The SUS average is likely inflated because participants built the prototype."
       summaryMetrics={[
-        { label: "Task Completion", value: "[Pending]", target: "≥ 80% Unassisted" },
-        { label: "Wrong-Recipient Errors", value: "[Pending]", target: "0 Critical Errors" },
-        { label: "Avg. Transfer Time", value: "[Pending]", target: "≤ 2.0 Minutes" },
-        { label: "Average SUS Score", value: "[Pending]", target: "≥ 68 / 100" },
+        { label: "Task Completion", value: "T4 4/4 · T3 1/4", target: "≥ 80% Unassisted (T6 not tested)" },
+        { label: "Wrong-Recipient Errors", value: "0 reported", target: "0 Critical Errors" },
+        { label: "Avg. Transfer Time", value: "Not timed", target: "≤ 2.0 Minutes" },
+        { label: "Average SUS Score", value: "94.4 / 100", target: "≥ 68 / 100 (n = 4, team members)" },
       ]}
-      participantsHeading="Participant Profiles & SUS Scores (P1–P5)"
+      participantsHeading="Participants & SUS Scores (U1–U4)"
       participants={[
-        { id: "P1", profile: "Small business owner / trader", device: "[Laptop / Phone]", experience: "[Daily M-PESA]", susScore: "[ / 100]" },
-        { id: "P2", profile: "Chama treasurer", device: "[Laptop / Phone]", experience: "[Weekly group payouts]", susScore: "[ / 100]" },
-        { id: "P3", profile: "Freelancer / salaried worker", device: "[Laptop]", experience: "[Frequent transfers]", susScore: "[ / 100]" },
-        { id: "P4", profile: "Less confident / older user", device: "[Tablet / Laptop]", experience: "[Basic USSD]", susScore: "[ / 100]" },
-        { id: "P5", profile: "Accessibility / keyboard-only check", device: "[Desktop + 200% zoom]", experience: "[Simulated / User]", susScore: "[ / 100]" },
+        { id: "U1", profile: "Pixel Labs team member", device: "Laptop", experience: "Daily mobile money use", susScore: "92.5 / 100" },
+        { id: "U2", profile: "Pixel Labs team member", device: "Laptop", experience: "Daily mobile money use", susScore: "92.5 / 100" },
+        { id: "U3", profile: "Pixel Labs team member", device: "Phone", experience: "Daily mobile money use", susScore: "100 / 100" },
+        { id: "U4", profile: "Pixel Labs team member", device: "Laptop", experience: "Daily mobile money use", susScore: "92.5 / 100" },
+        { id: "Mean", profile: "Average of four participants", device: "—", experience: "—", susScore: "94.4 / 100" },
       ]}
-      tasksHeading="Task Completion & Timing Matrix (T1–T7)"
+      tasksHeading="Task Completion Matrix (T1–T7)"
       tasks={[
-        { task: "T1: Login with test PIN", p1: "[ ]", p2: "[ ]", p3: "[ ]", p4: "[ ]", p5: "[ ]", avgTime: "[ s]", errors: "[ ]" },
-        { task: "T2: Check balance & last transaction", p1: "[ ]", p2: "[ ]", p3: "[ ]", p4: "[ ]", p5: "[ ]", avgTime: "[ s]", errors: "[ ]" },
-        { task: "T3: Send KES 1,500 to saved contact", p1: "[ ]", p2: "[ ]", p3: "[ ]", p4: "[ ]", p5: "[ ]", avgTime: "[ s]", errors: "[ ]" },
-        { task: "T4: Send to new number & state total fee", p1: "[ ]", p2: "[ ]", p3: "[ ]", p4: "[ ]", p5: "[ ]", avgTime: "[ s]", errors: "[ ]" },
-        { task: "T5: Recover from seeded error", p1: "[ ]", p2: "[ ]", p3: "[ ]", p4: "[ ]", p5: "[ ]", avgTime: "[ s]", errors: "[ ]" },
-        { task: "T6: Filter & export last week's history", p1: "[ ]", p2: "[ ]", p3: "[ ]", p4: "[ ]", p5: "[ ]", avgTime: "[ s]", errors: "[ ]" },
-        { task: "T7: Reach human support on failed send", p1: "[ ]", p2: "[ ]", p3: "[ ]", p4: "[ ]", p5: "[ ]", avgTime: "[ s]", errors: "[ ]" },
+        { task: "T1: Login with test PIN", p1: "Y", p2: "Y", p3: "H", p4: "H", avgTime: "Not timed", errors: "0" },
+        { task: "T2: Check balance & last transaction", p1: "Y", p2: "Y", p3: "Y", p4: "Y", avgTime: "Not timed", errors: "0" },
+        { task: "T3: Send KES 1,500 to saved contact", p1: "Y", p2: "N", p3: "N", p4: "N", avgTime: "Not timed", errors: "0" },
+        { task: "T4: Send to new number & state total fee", p1: "Y", p2: "Y", p3: "Y", p4: "Y", avgTime: "n/a", errors: "0" },
+        { task: "T5: Recover from seeded error", p1: "Y", p2: "Y", p3: "Y", p4: "Y", avgTime: "n/a", errors: "0" },
+        { task: "T6: Filter & export last week's history", p1: "Not tried", p2: "Not tried", p3: "Not tried", p4: "Not tried", avgTime: "n/a", errors: "n/a" },
+        { task: "T7: Reach human support on failed send", p1: "N", p2: "N", p3: "Y", p4: "N", avgTime: "n/a", errors: "0" },
       ]}
     />
   );
